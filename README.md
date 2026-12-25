@@ -1,0 +1,51 @@
+# Interview Prep Guide
+
+A structured preparation repo for transitioning from customer support into **Data Science, Machine Learning Engineer, AI Engineer, and Data Analyst** roles.
+
+This guide prioritizes practical, role-relevant preparation over pure software engineering interviews. System design is covered through an **ML/AI systems lens** (recommendations, ranking, RAG, evaluation, monitoring, etc.) rather than classic backend-only designs.
+
+## Quick Start
+
+1. Read [PREPARATION_PLAN.md](PREPARATION_PLAN.md) — overall path and weekly structure.
+2. Pick your target role and follow the matching roadmap:
+   - [Data Scientist](ROADMAPS/data_scientist.md)
+   - [Machine Learning Engineer](ROADMAPS/ml_engineer.md)
+   - [AI Engineer](ROADMAPS/ai_engineer.md)
+3. Study system design with [SYSTEM_DESIGN.md](SYSTEM_DESIGN.md).
+4. Use [RESOURCES.md](RESOURCES.md) for curated tools, books, and courses.
+5. Review [INTERVIEW_STRUCTURE.md](INTERVIEW_STRUCTURE.md) for a sample loop (adapted from real Amazon SDE-2 experience) and how your support background maps to Leadership Principles.
+
+## Your Background Advantage
+
+Customer support experience gives you strong signals on:
+- User pain points, edge cases, and failure modes
+- Communication and stakeholder management
+- Prioritization under constraints
+- Real-world product understanding
+
+Translate these into stories for behavioral rounds and into concrete examples when discussing data quality, evaluation metrics, and system reliability in ML/AI interviews.
+
+## Repository Structure
+
+```
+interview_prep/
+├── README.md
+├── PREPARATION_PLAN.md
+├── INTERVIEW_STRUCTURE.md
+├── SYSTEM_DESIGN.md
+├── RESOURCES.md
+└── ROADMAPS/
+    ├── data_scientist.md
+    ├── ml_engineer.md
+    └── ai_engineer.md
+```
+
+## Recommended External Roadmaps
+
+- [roadmap.sh – AI and Data Scientist](https://roadmap.sh/ai-data-scientist)
+- [roadmap.sh – Machine Learning](https://roadmap.sh/machine-learning)
+- [roadmap.sh – AI Engineer](https://roadmap.sh/ai-engineer)
+
+---
+
+Built as a living document. Update as you progress and collect new experiences.
