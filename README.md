@@ -7,13 +7,16 @@ This guide prioritizes practical, role-relevant preparation over pure software e
 ## Quick Start
 
 1. Read [PREPARATION_PLAN.md](PREPARATION_PLAN.md) — overall path and weekly structure.
-2. Pick your target role and follow the matching roadmap:
+2. Build the projects in [MUST_DO_PROJECTS.md](MUST_DO_PROJECTS.md).
+3. Tick off concepts in [CORE_CONCEPTS.md](CORE_CONCEPTS.md).
+4. Study diagrams in [DIAGRAMS.md](DIAGRAMS.md).
+5. Pick your target role and follow the matching roadmap:
    - [Data Scientist](ROADMAPS/data_scientist.md)
    - [Machine Learning Engineer](ROADMAPS/ml_engineer.md)
    - [AI Engineer](ROADMAPS/ai_engineer.md)
-3. Study system design with [SYSTEM_DESIGN.md](SYSTEM_DESIGN.md).
-4. Use [RESOURCES.md](RESOURCES.md) for curated tools, books, and courses.
-5. Review [INTERVIEW_STRUCTURE.md](INTERVIEW_STRUCTURE.md) for a sample loop (adapted from real Amazon SDE-2 experience) and how your support background maps to Leadership Principles.
+6. Study system design with [SYSTEM_DESIGN.md](SYSTEM_DESIGN.md).
+7. Use [RESOURCES.md](RESOURCES.md) for curated tools, books, and courses.
+8. Review [INTERVIEW_STRUCTURE.md](INTERVIEW_STRUCTURE.md) for a sample loop and Leadership Principles mapping.
 
 ## Your Background Advantage
 
@@ -31,6 +34,9 @@ Translate these into stories for behavioral rounds and into concrete examples wh
 interview_prep/
 ├── README.md
 ├── PREPARATION_PLAN.md
+├── MUST_DO_PROJECTS.md
+├── CORE_CONCEPTS.md
+├── DIAGRAMS.md
 ├── INTERVIEW_STRUCTURE.md
 ├── SYSTEM_DESIGN.md
 ├── RESOURCES.md
