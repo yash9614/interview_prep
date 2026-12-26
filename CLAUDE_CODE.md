@@ -229,7 +229,7 @@ A: It is a markdown file of project instructions that Claude reads at the start 
 A: Use permission modes and `/permissions` to set allow/ask/deny rules. Carefully review every tool-use request, and keep checkpoints. You can always stop the session.
 
 **Q: Can I use it with VS Code / JetBrains / Desktop / Cursor?**  
-A: Yes. The CLI has the fullest feature set. VS Code and JetBrains have integrations; the Desktop app supports multiple sessions. Cursor works via the official extension or by running the CLI in its terminal. Core concepts (`CLAUDE.md`, MCP, skills) work across surfaces.
+A: Yes. The CLI has the fullest feature set. VS Code and JetBrains have integrations; the Desktop app supports multiple sessions. Cursor works via the official Claude Code extension or by running the CLI in its terminal. Core concepts (`CLAUDE.md`, MCP, skills) work across surfaces.
 
 **Q: How much does it cost in practice?**  
 A: Depends on plan and model. Pro is a solid starting point for learning and medium projects. Use Haiku for cheap sub-tasks and `/compact` to stay within limits.
@@ -239,6 +239,24 @@ A: Yes. It demonstrates full-stack skills (FastAPI, DB migrations, JWT auth, Doc
 
 **Q: What are the most useful slash commands?**  
 A: `/memory` (edit CLAUDE.md), `/permissions`, `/clear`, `/compact`, `/model`, `/init`, `/mcp`. Use them proactively.
+
+**Q: What is MCP and why should I use it?**  
+A: Model Context Protocol is an open standard that lets Claude Code connect to external tools (GitHub issues/PRs, databases, Notion, etc.) without custom code. It turns Claude into an agent that can act on real systems, not just edit local files.
+
+**Q: How do I safely connect the GitHub MCP server?**  
+A: Create a fine-grained PAT with minimal scopes and short expiry, then add it with `claude mcp add-json` or `claude mcp add --transport http`. Store the token in an environment variable, never commit it, and verify with `/mcp`.
+
+**Q: Should I use Claude Code or Cursor (or both)?**  
+A: Use both. Cursor is excellent for fast inline edits, tab completion, and visual review. Claude Code is stronger for larger multi-file agent tasks, running tests, and iterative loops. They complement each other well via the extension or CLI-in-terminal.
+
+**Q: How do I avoid conflicts when using Claude Code and Cursor together?**  
+A: Save files before delegating to Claude Code, use git worktrees for parallel work, and keep shared rules in `AGENTS.md` (imported by `CLAUDE.md`). Don’t let both edit the same files simultaneously.
+
+**Q: What’s the recommended deployment flow with Claude Code?**  
+A: Prepare for single-origin, generate a solid Dockerfile with Claude, test the container locally, then deploy to Cloud Run (or equivalent). Always verify inside the container and on the live URL. Document trade-offs (cold starts, cost, single vs multi-service).
+
+**Q: How do I keep MCP tokens and secrets safe?**  
+A: Prefer fine-grained short-lived tokens, store them in environment variables or secret managers, never commit them, use the readonly MCP endpoint when possible, and regularly review `/permissions`.
 
 ---
 
