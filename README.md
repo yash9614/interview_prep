@@ -9,6 +9,7 @@ This guide prioritizes practical, role-relevant preparation over pure software e
 1. Read [PREPARATION_PLAN.md](PREPARATION_PLAN.md) — overall path and weekly structure.
 2. Build the projects in [MUST_DO_PROJECTS.md](MUST_DO_PROJECTS.md).
 3. Learn and apply [Claude Code](CLAUDE_CODE.md) — agentic coding tool for building projects faster and with better process.
+   - Full lesson notes (topic-wise): [claude_code/README.md](claude_code/README.md)
 4. Tick off concepts in [CORE_CONCEPTS.md](CORE_CONCEPTS.md).
 5. Study diagrams in [DIAGRAMS.md](DIAGRAMS.md).
 6. Pick your target role and follow the matching roadmap:
@@ -39,7 +40,9 @@ interview_prep/
 ├── README.md
 ├── PREPARATION_PLAN.md
 ├── MUST_DO_PROJECTS.md
-├── CLAUDE_CODE.md          ← New: Claude Code learning path, FAQ, must-dos & project ideas
+├── CLAUDE_CODE.md          ← Practical overview, FAQ, must-dos & project ideas
+├── claude_code/            ← Full Telusko lesson notes + topic-wise index
+│   └── README.md
 ├── CORE_CONCEPTS.md
 ├── DIAGRAMS.md
 ├── INTERVIEW_STRUCTURE.md
