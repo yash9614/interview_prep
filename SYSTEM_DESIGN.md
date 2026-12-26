@@ -4,7 +4,9 @@ For transitions from customer support into DS, ML Engineer, or AI Engineer roles
 
 Classic topics (load balancing, caching, databases) still appear as supporting concepts, but the core is data pipelines, feature stores, model training/serving, evaluation, monitoring, and modern LLM patterns (RAG, agents, evaluation).
 
-**Foundational concepts** (scaling, caching, queues, CAP, observability, etc.) are summarized with ML relevance in [SYSTEM_DESIGN_FOUNDATIONS.md](SYSTEM_DESIGN_FOUNDATIONS.md). Read that if you want the classic 20 concepts mapped to ML/AI systems.
+**Foundational concepts** (scaling, caching, queues, CAP, observability, etc.) are summarized with ML relevance in [SYSTEM_DESIGN_FOUNDATIONS.md](SYSTEM_DESIGN_FOUNDATIONS.md).
+
+**Recurring patterns** (feature store, two-stage retrieval + ranking, multi-objective scoring, RAG, drift monitoring, etc.) are covered in [ML_SYSTEM_DESIGN_PATTERNS.md](ML_SYSTEM_DESIGN_PATTERNS.md).
 
 ## Recommended Framework (Adapt to the Problem)
 
@@ -40,6 +42,7 @@ Classic topics (load balancing, caching, databases) still appear as supporting c
 - Stanford CS329S (Machine Learning Systems Design) notes
 - [system-design-primer](https://github.com/donnemartin/system-design-primer) for foundational concepts
 - [SYSTEM_DESIGN_FOUNDATIONS.md](SYSTEM_DESIGN_FOUNDATIONS.md) — classic 20 concepts with ML relevance
+- [ML_SYSTEM_DESIGN_PATTERNS.md](ML_SYSTEM_DESIGN_PATTERNS.md) — recurring interview patterns
 - Educative / Grokking the ML System Design Interview (structured practice)
 
 ### Practice Approach
