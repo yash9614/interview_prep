@@ -108,6 +108,109 @@ The free claude.ai plan does **not** include Claude Code.
 
 ---
 
+## MCP Server Integration
+
+**Model Context Protocol (MCP)** is an open standard (introduced by Anthropic) that lets AI agents connect to external tools and data sources in a consistent way. Claude Code acts as an MCP client; services expose MCP servers.
+
+### What MCP provides
+| Capability | Meaning | Example (GitHub) |
+|------------|---------|------------------|
+| Tools      | Actions the AI can call | Create issue, open PR, list branches |
+| Resources  | Data the AI can read    | File contents, issue details |
+| Prompts    | Ready-made templates    | “Review this PR” |
+
+### Adding the GitHub MCP Server (recommended remote)
+1. Create a **fine-grained** Personal Access Token (PAT) at github.com/settings/personal-access-tokens.
+   - Limit to specific repos.
+   - Grant only needed permissions (Contents, Issues, Pull requests — read/write as required).
+   - Set a short expiry (e.g. 30 days).
+2. Add the server (run in terminal, not inside a Claude session):
+   ```bash
+   claude mcp add-json github '{"type":"http","url":"https://api.githubcopilot.com/mcp","headers":{"Authorization":"Bearer YOUR_GITHUB_PAT"}}'
+   ```
+   Or older form:
+   ```bash
+   claude mcp add --transport http github https://api.githubcopilot.com/mcp/ --header "Authorization: Bearer $GITHUB_PAT"
+   ```
+3. Prefer storing the token in an env var and never commit it.
+4. Restart Claude Code and verify with `/mcp` or `claude mcp list`.
+5. Optional: use `--scope user` for all projects, or `--scope project` to write a shared `.mcp.json`.
+
+**Security tips**
+- Prefer fine-grained tokens over classic ones.
+- Use the readonly endpoint (`https://api.githubcopilot.com/mcp/readonly`) if you only need read access.
+- Review permissions with `/permissions` after connecting.
+
+Other useful servers: Notion, databases, browser tools, custom internal APIs. You can also build your own MCP server.
+
+---
+
+## Cursor IDE Workflows
+
+Cursor (VS Code fork, now under Grok Build) and Claude Code work well together. There is no single deep integration, but two practical ways to combine them:
+
+### Option 1: Claude Code extension inside Cursor
+- Anthropic provides a VS Code extension that also installs in Cursor (Open VSX or “Install for Cursor” link in docs).
+- Gives a graphical chat panel with inline diffs, plan review, @-mentions, and shared conversation history.
+- Sign in with your Claude plan (billed to Anthropic, not Cursor).
+
+### Option 2: CLI in Cursor’s terminal (simplest)
+- Install Claude Code CLI normally.
+- Open Cursor’s integrated terminal and run `claude`.
+- Claude Code detects the editor and can show diffs natively.
+- Run `/terminal-setup` once for better keybindings (Shift+Enter for newlines).
+
+### Recommended combined workflow
+- Use **Cursor** for fast inline edits, tab completion, navigation, and visual diff review.
+- Use **Claude Code** (CLI or extension) for larger multi-file tasks, running tests, and iterative agent loops.
+- Keep shared rules in one place: put conventions in `AGENTS.md` and have `CLAUDE.md` contain `@AGENTS.md` (or duplicate key rules).
+- Avoid simultaneous edits on the same files — use git worktrees for parallel tasks.
+- Save files before delegating a big task to Claude Code.
+
+Both tools read similar instruction files and support MCP, skills, and hooks.
+
+---
+
+## Deployment Checklist
+
+Based on the Content Tracker pipeline (Docker + Google Cloud Run). The same logic applies to other clouds.
+
+### Pre-deployment
+- [ ] Remove hardcoded localhost URLs; serve frontend from the backend (single origin).
+- [ ] Ensure `.env` / secrets are not committed; use environment variables or secret managers.
+- [ ] Confirm `CLAUDE.md` documents the exact run, test, and build commands.
+- [ ] All tests pass locally (`uv run pytest` or equivalent).
+- [ ] Database migrations are committed and reversible.
+
+### Dockerfile & local container test
+- [ ] Ask Claude Code for a production-ready Dockerfile (multi-stage if appropriate, non-root user, correct Python version).
+- [ ] Build: `docker build -t content-tracker .`
+- [ ] Run locally: `docker run -p 8080:8080 content-tracker`
+- [ ] Verify health endpoint and key user flows work inside the container.
+- [ ] Check image size and that no secrets are baked in.
+
+### Cloud setup (Google Cloud example)
+- [ ] Create / select GCP project and enable billing.
+- [ ] Install and authenticate `gcloud` CLI.
+- [ ] Enable required APIs (Cloud Run, Artifact Registry, Cloud Build).
+- [ ] Create Artifact Registry repository.
+
+### Build & deploy
+- [ ] Push image via Cloud Build or `gcloud builds submit`.
+- [ ] Deploy to Cloud Run with appropriate memory/CPU, min instances = 0 (or 1 for warm starts), and environment variables / secrets.
+- [ ] Confirm the service URL is HTTPS and publicly reachable (or behind auth if needed).
+- [ ] Test the live URL end-to-end.
+
+### Post-deployment
+- [ ] Set up basic monitoring / logging (Cloud Run logs, or custom health checks).
+- [ ] Document the deploy command and rollback steps in the README.
+- [ ] Verify database connection and migrations ran correctly.
+- [ ] Remove or rotate any temporary tokens used during setup.
+
+**Interview tip**: Be ready to explain trade-offs (single vs multi-origin, container vs serverless, cold starts, cost controls).
+
+---
+
 ## FAQ
 
 **Q: How is Claude Code different from ChatGPT / Claude chat / Copilot / Cursor autocomplete?**  
@@ -125,8 +228,8 @@ A: It is a markdown file of project instructions that Claude reads at the start 
 **Q: How do I stop Claude from doing something dangerous?**  
 A: Use permission modes and `/permissions` to set allow/ask/deny rules. Carefully review every tool-use request, and keep checkpoints. You can always stop the session.
 
-**Q: Can I use it with VS Code / JetBrains / Desktop?**  
-A: Yes. The CLI has the fullest feature set. VS Code and JetBrains have integrations; the Desktop app supports multiple sessions. Core concepts (`CLAUDE.md`, MCP, skills) work across surfaces.
+**Q: Can I use it with VS Code / JetBrains / Desktop / Cursor?**  
+A: Yes. The CLI has the fullest feature set. VS Code and JetBrains have integrations; the Desktop app supports multiple sessions. Cursor works via the official extension or by running the CLI in its terminal. Core concepts (`CLAUDE.md`, MCP, skills) work across surfaces.
 
 **Q: How much does it cost in practice?**  
 A: Depends on plan and model. Pro is a solid starting point for learning and medium projects. Use Haiku for cheap sub-tasks and `/compact` to stay within limits.
@@ -135,7 +238,7 @@ A: Depends on plan and model. Pro is a solid starting point for learning and med
 A: Yes. It demonstrates full-stack skills (FastAPI, DB migrations, JWT auth, Docker, cloud deployment) that are relevant for AI Engineer / ML Engineer / backend-leaning roles. The process (spec-driven development with an agent) is also a strong talking point.
 
 **Q: What are the most useful slash commands?**  
-A: `/memory` (edit CLAUDE.md), `/permissions`, `/clear`, `/compact`, `/model`, `/init`. Use them proactively.
+A: `/memory` (edit CLAUDE.md), `/permissions`, `/clear`, `/compact`, `/model`, `/init`, `/mcp`. Use them proactively.
 
 ---
 
