@@ -14,7 +14,10 @@ This guide prioritizes practical, role-relevant preparation over pure software e
    - [Data Scientist](ROADMAPS/data_scientist.md)
    - [Machine Learning Engineer](ROADMAPS/ml_engineer.md)
    - [AI Engineer](ROADMAPS/ai_engineer.md)
-6. Study system design with [SYSTEM_DESIGN.md](SYSTEM_DESIGN.md) (ML/AI focus) and [SYSTEM_DESIGN_FOUNDATIONS.md](SYSTEM_DESIGN_FOUNDATIONS.md) (classic concepts mapped to ML).
+6. Study system design:
+   - [SYSTEM_DESIGN.md](SYSTEM_DESIGN.md) — ML/AI focus and framework
+   - [ML_SYSTEM_DESIGN_PATTERNS.md](ML_SYSTEM_DESIGN_PATTERNS.md) — recurring patterns (feature store, two-stage ranking, RAG, etc.)
+   - [SYSTEM_DESIGN_FOUNDATIONS.md](SYSTEM_DESIGN_FOUNDATIONS.md) — classic concepts mapped to ML
 7. Use [RESOURCES.md](RESOURCES.md) for curated tools, books, and courses.
 8. Review [INTERVIEW_STRUCTURE.md](INTERVIEW_STRUCTURE.md) for a sample loop and Leadership Principles mapping.
 
@@ -39,6 +42,7 @@ interview_prep/
 ├── DIAGRAMS.md
 ├── INTERVIEW_STRUCTURE.md
 ├── SYSTEM_DESIGN.md
+├── ML_SYSTEM_DESIGN_PATTERNS.md
 ├── SYSTEM_DESIGN_FOUNDATIONS.md
 ├── RESOURCES.md
 └── ROADMAPS/
