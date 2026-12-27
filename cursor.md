@@ -24,6 +24,7 @@ This guide is tailored for interview preparation and practical project building 
 - [CI/CD & GitHub Actions](#cicd--github-actions)
 - [Troubleshooting](#troubleshooting)
 - [FAQ](#faq)
+- [Project Ideas](#project-ideas)
 
 ---
 
@@ -67,6 +68,7 @@ This guide is tailored for interview preparation and practical project building 
 - Backend: FastAPI, SQLAlchemy, Pydantic
 - Frontend: React / Vanilla JS
 - Testing: pytest / vitest
+- Package manager: uv
 
 ## Commands
 - Run: `uv run uvicorn app.main:app --reload`
@@ -192,13 +194,14 @@ Use the Agent to **author** workflow YAML and, carefully, to **run** narrow head
    - Order: lint → typecheck → test → build
    - Never hardcode secrets; use `${{ secrets.NAME }}`
    - Cancel in-progress runs for the same branch
-3. Prompt the Agent with `@package.json`, `@Dockerfile`, or existing YAML: “Create a CI workflow that installs deps, runs lint and tests, builds, and deploys to Cloud Run only on main.”
+   - Use `uv` for Python projects (lockfile: `uv.lock`)
+3. Prompt the Agent with `@pyproject.toml`, `@Dockerfile`, or existing YAML: “Create a CI workflow that installs deps with uv, runs lint and tests, builds, and deploys to Cloud Run only on main.”
 4. Review the YAML (permissions, secrets, triggers, concurrency).
 5. Commit and let real GitHub Actions validate it.
 
 **Note**: A `.mdc` rule scoped to `.github/workflows/**` applies in the Agents Window but is not reliably loaded by `grok -p` in CI. Prefer `AGENTS.md` or `.grok/rules/*.md` for conventions that must apply in both places.
 
-### Complete example workflow
+### Complete example workflow (uv)
 ```yaml
 name: CI
 
@@ -221,23 +224,23 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
-      - name: Set up Python
-        uses: actions/setup-python@v5
+      - name: Install uv
+        uses: astral-sh/setup-uv@v5
         with:
-          python-version: '3.12'
-          cache: 'pip'
+          enable-cache: true
+          cache-dependency-glob: "uv.lock"
+
+      - name: Set up Python
+        run: uv python install 3.12
 
       - name: Install dependencies
-        run: |
-          python -m pip install --upgrade pip
-          pip install -r requirements.txt
-          pip install pytest ruff
+        run: uv sync --frozen
 
       - name: Lint
-        run: ruff check .
+        run: uv run ruff check .
 
       - name: Test
-        run: pytest -q
+        run: uv run pytest -q
 
       # Optional: deploy only on main (example stub)
       # - name: Deploy
@@ -267,7 +270,7 @@ jobs:
 | Pattern | How |
 |---------|-----|
 | Generate first workflow | Agent + context files + `AGENTS.md` conventions |
-| Update when deps change | Reference existing YAML + “update for new package manager” |
+| Update when deps change | Reference existing YAML + “update for new package manager / lockfile” |
 | Debug red CI | Paste logs or use GitHub MCP; Agent proposes a fix PR |
 | Docs automation | Narrow `grok -p` on merge to main |
 
@@ -301,7 +304,7 @@ A: No. Desktop (Agents Window) loads `.cursor/rules/*.mdc` with apply modes and 
 A: Use both. Grok Build for daily IDE work and visual review; Claude Code for longer agent loops. Share conventions via `AGENTS.md`.
 
 **Q: How do I write GitHub Actions with the Agent?**  
-A: Put conventions in `AGENTS.md`, reference `@package.json` or existing YAML, prompt for the workflow, then review the YAML carefully before committing.
+A: Put conventions in `AGENTS.md`, reference `@pyproject.toml` or existing YAML, prompt for the workflow, then review the YAML carefully before committing.
 
 **Q: How do I run the agent in CI?**  
 A: Use `grok -p "..."` with `XAI_API_KEY` as a secret. Prefer narrow tasks. Avoid broad `--always-approve` on production paths.
@@ -321,7 +324,7 @@ A: No. Rules apply only to Agent (chat).
 
 ### Suggested process
 - Write a short problem statement.
-- Add `AGENTS.md` with stack and testing rules.
+- Add `AGENTS.md` with stack and testing rules (use `uv`).
 - Use Plan Mode for the first feature.
 - Review diffs, run tests, commit verified work.
 - Keep a short log of corrections — these become interview stories.
