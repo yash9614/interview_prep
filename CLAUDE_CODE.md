@@ -2,11 +2,11 @@
 
 Claude Code is Anthropic’s agentic coding tool. It runs inside your project folder, reads files, edits code, runs commands, checks results, and iterates until a task is done. You stay in control: you set permissions, review changes, and verify the final result.
 
-This guide is tailored for interview preparation and practical project building (especially AI/ML/data roles). It draws heavily from the practical Telusko Claude Code documentation and the Content Tracker full-stack example.
+This guide is tailored for interview preparation and practical project building (especially AI/ML/data roles). It draws heavily from the practical  Claude Code documentation and the Content Tracker full-stack example.
 
 **Primary resources**
 - Official docs: https://code.claude.com/docs/en/overview
-- Telusko practical course/docs: https://docs.telusko.com/docs/claude-code/getting-started
+<!-- - Telusko practical course/docs: https://docs.telusko.com/docs/claude-code/getting-started -->
 - Reference project (Content Tracker): https://github.com/navinreddy20/content-tracker
 
 ---
