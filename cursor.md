@@ -1,6 +1,6 @@
 # Cursor / Grok Build for Interview Prep & Building Projects
 
-**Grok Build** (formerly Cursor) is an AI-powered code editor and agentic coding environment. It combines a VS Code-based IDE with strong tab completion, inline edits, and a powerful Agent that can plan, edit across files, run tools, and iterate. As of November 30, 2026, Cursor was rebranded to Grok Build; the core desktop experience (editor + Agents Window) remains familiar while new terminal (TUI) and multi-agent features were added.<grok type="render_inline_citation" citation_id="13" />
+**Grok Build** (formerly Cursor) is an AI-powered code editor and agentic coding environment. It combines a VS Code-based IDE with strong tab completion, inline edits, and a powerful Agent that can plan, edit across files, run tools, and iterate. As of November 30, 2026, Cursor was rebranded to Grok Build; the core desktop experience (editor + Agents Window) remains familiar while new terminal (TUI) and multi-agent features were added.
 
 This guide is tailored for interview preparation and practical project building (especially AI/ML/data roles). It focuses on using the Agent effectively with Rules, Plan Mode, and review workflows.
 
@@ -37,6 +37,8 @@ This guide is tailored for interview preparation and practical project building 
 | Tab completion       | Fast multi-line predictions (rules do not affect it)|
 | Diff review          | Always inspect and verify changes before accepting  |
 | Cold start           | Rules / `AGENTS.md` give consistent context each session |
+| Skills               | On-demand workflows invoked with `/` or `@`         |
+| MCP                  | Connect Agent to external tools (GitHub, etc.)      |
 
 ### Practical Getting-Started Steps
 1. Download and install from https://cursor.com/downloads (or the current Grok Build app).
@@ -54,24 +56,33 @@ This guide is tailored for interview preparation and practical project building 
 # Project: [Name]
 
 ## Overview
-[1-2 sentence description]
+[1-2 sentence description of what this project does]
 
 ## Tech Stack
-- Backend: FastAPI, SQLAlchemy, Pydantic
-- Frontend: React / Vanilla JS
+- Backend: FastAPI, SQLAlchemy 2.0 (async), Pydantic v2, Alembic
+- Frontend: Vanilla JS / React (specify)
 - Testing: pytest / vitest
+- Other: Docker, uv
 
 ## Commands
-- Run: `uv run uvicorn app.main:app --reload`
-- Tests: `uv run pytest`
+- Run backend: `uv run uvicorn app.main:app --reload`
+- Run tests: `uv run pytest`
 - Lint: `uv run ruff check .`
 
-## Rules
-- Use type hints
+## Coding Style
+- Always use type hints
+- snake_case for Python functions/variables
 - Prefer async where appropriate
 - Write tests for new endpoints
-- Never commit secrets
-- Ask before large architectural changes
+
+## Rules
+- NEVER commit secrets or .env files
+- Always create an Alembic migration when changing models
+- Prefer explicit error handling over bare excepts
+- Ask before making large architectural changes
+
+## Architecture Notes
+[Key modules, data flow, auth strategy, etc.]
 ```
 
 **Example Project Rule (`.cursor/rules/general.mdc`):**
@@ -85,6 +96,7 @@ alwaysApply: true
 - Prefer explicit error handling
 - Keep functions focused and under ~50 lines when practical
 - Reference existing patterns in the codebase instead of inventing new ones
+- Never commit secrets or .env files
 ```
 
 **File-scoped rule example (`.cursor/rules/react.mdc`):**
@@ -97,6 +109,7 @@ alwaysApply: false
 - Use functional components and named exports
 - Prefer composition over prop drilling
 - Co-locate styles or use Tailwind consistently
+- Keep components under 200 lines; extract subcomponents when larger
 ```
 
 ---
@@ -105,19 +118,21 @@ alwaysApply: false
 
 - **Review every diff** — Agent proposes changes; you accept, edit, or reject. Never blindly accept large changes.
 - **Use Plan Mode for non-trivial work** — Let it research and propose steps you can edit before it writes code.
-- **Write focused rules** — Keep under 500 lines. Split by concern. Add a rule only when the Agent repeats the same mistake.<grok type="render_inline_citation" citation_id="1" />
+- **Write focused rules** — Keep under 500 lines. Split by concern. Add a rule only when the Agent repeats the same mistake.
 - **Prefer `AGENTS.md` for shared conventions** — It works across many agents (Cursor, Claude Code, others). Use `.mdc` rules for Cursor-specific scoping (globs, intelligent apply).
-- **Verify yourself** — Run the app, tests, and linter after changes. “Done” by the Agent ≠ “verified” by you.
+- **Verify yourself** — Run the app, tests, and linter after changes. “Done” by the Agent ≠ “verified” by you. Only commit verified work.
 - **Manage context** — Long chats degrade quality. Start fresh sessions or use compaction when available.
 - **Commit rules** — Put `.cursor/rules/` and `AGENTS.md` in git so the team (and future you) benefits.
 - **Combine tools** — Use Cursor for fast navigation, tab completion, and visual review; use Claude Code (or the TUI) for longer autonomous agent loops when helpful.
 - **Check official docs regularly** — Features, apply modes, and the Agents Window continue to evolve.
+- **Version control everything** — Commit rules, skills, and MCP config. Keep personal notes out of the shared files.
+- **Verify security-sensitive work yourself** — Especially auth, database migrations, and deployment configs.
 
 ---
 
 ## Rules in Depth
 
-Rules give the Agent persistent instructions without repeating them in every chat. They are injected at the start of the model context.<grok type="render_inline_citation" citation_id="1" />
+Rules give the Agent persistent instructions without repeating them in every chat. They are injected at the start of the model context.
 
 ### Types of Rules
 | Type            | Location                          | Scope                  | Notes                                      |
@@ -141,8 +156,36 @@ Plain `.md` files inside `.cursor/rules/` are ignored by the Agents Window (they
 - Put must-always-follow content in the rule body itself.
 - Start with `AGENTS.md` or a single always-apply rule; add more only when needed.
 - Flat `.cursor/rules/` folder is simplest (subfolders work but less necessary).
+- Keep each rule under 500 lines.
 
 Legacy single `.cursorrules` file is deprecated; migrate to `.mdc` or `AGENTS.md`.
+
+---
+
+## MCP Server Integration
+
+**Model Context Protocol (MCP)** lets the Agent connect to external tools and data sources (GitHub issues/PRs, databases, Notion, browser, etc.) in a consistent way.
+
+### What MCP provides
+| Capability | Meaning | Example (GitHub) |
+|------------|---------|------------------|
+| Tools      | Actions the AI can call | Create issue, open PR, list branches |
+| Resources  | Data the AI can read    | File contents, issue details |
+| Prompts    | Ready-made templates    | “Review this PR” |
+
+### Adding MCP servers
+1. Prefer fine-grained Personal Access Tokens with minimal scopes and short expiry.
+2. Store tokens in environment variables or the UI; never commit them.
+3. Add servers via the Customize / MCP UI or by writing config under `.cursor/mcp.json` (or the equivalent location for your version).
+4. Restart the Agent session and verify the server appears and tools are available.
+5. Use readonly endpoints when you only need read access.
+
+**Security tips**
+- Prefer fine-grained tokens over classic ones.
+- Review what the Agent is allowed to call after connecting.
+- Other useful servers: Notion, databases, browser tools, custom internal APIs.
+
+Both Grok Build and Claude Code support MCP, so the same servers can often be reused.
 
 ---
 
@@ -160,6 +203,7 @@ Legacy single `.cursorrules` file is deprecated; migrate to `.mdc` or `AGENTS.md
 - Claude Code (CLI or extension) is strong for longer multi-file agent loops and terminal-driven tasks.
 - Shared rules: put common conventions in `AGENTS.md` (or import via rules). Avoid simultaneous edits on the same files (use git worktrees for parallel work).
 - Both support MCP for external tools (GitHub, etc.).
+- Save files before delegating a big task to either agent.
 
 ### Cloud Agents & Multi-Agent
 - Cloud agents can continue work while your laptop is closed and open PRs.
@@ -168,10 +212,50 @@ Legacy single `.cursorrules` file is deprecated; migrate to `.mdc` or `AGENTS.md
 
 ---
 
+## Deployment Checklist
+
+Based on the same logic as the Content Tracker pipeline (Docker + Google Cloud Run). The same steps apply when using the Agent to help with deployment.
+
+### Pre-deployment
+- [ ] Remove hardcoded localhost URLs; serve frontend from the backend (single origin).
+- [ ] Ensure `.env` / secrets are not committed; use environment variables or secret managers.
+- [ ] Confirm `AGENTS.md` or rules document the exact run, test, and build commands.
+- [ ] All tests pass locally (`uv run pytest` or equivalent).
+- [ ] Database migrations are committed and reversible.
+
+### Dockerfile & local container test
+- [ ] Ask the Agent for a production-ready Dockerfile (multi-stage if appropriate, non-root user, correct Python version).
+- [ ] Build: `docker build -t content-tracker .`
+- [ ] Run locally: `docker run -p 8080:8080 content-tracker`
+- [ ] Verify health endpoint and key user flows work inside the container.
+- [ ] Check image size and that no secrets are baked in.
+
+### Cloud setup (Google Cloud example)
+- [ ] Create / select GCP project and enable billing.
+- [ ] Install and authenticate `gcloud` CLI.
+- [ ] Enable required APIs (Cloud Run, Artifact Registry, Cloud Build).
+- [ ] Create Artifact Registry repository.
+
+### Build & deploy
+- [ ] Push image via Cloud Build or `gcloud builds submit`.
+- [ ] Deploy to Cloud Run with appropriate memory/CPU, min instances = 0 (or 1 for warm starts), and environment variables / secrets.
+- [ ] Confirm the service URL is HTTPS and publicly reachable (or behind auth if needed).
+- [ ] Test the live URL end-to-end.
+
+### Post-deployment
+- [ ] Set up basic monitoring / logging (Cloud Run logs, or custom health checks).
+- [ ] Document the deploy command and rollback steps in the README.
+- [ ] Verify database connection and migrations ran correctly.
+- [ ] Remove or rotate any temporary tokens used during setup.
+
+**Interview tip**: Be ready to explain trade-offs (single vs multi-origin, container vs serverless, cold starts, cost controls).
+
+---
+
 ## FAQ
 
 **Q: What is the difference between Cursor and Grok Build?**  
-A: Cursor was rebranded to Grok Build on November 30, 2026. The desktop IDE experience is largely continuous; new Agents Window, TUI, and multi-agent features were introduced under the new name. Plans and models largely carried over.<grok type="render_inline_citation" citation_id="13" />
+A: Cursor was rebranded to Grok Build on November 30, 2026. The desktop IDE experience is largely continuous; new Agents Window, TUI, and multi-agent features were introduced under the new name. Plans and models largely carried over.
 
 **Q: Do rules affect tab completion?**  
 A: No. Rules apply to Agent (chat). Tab completion is separate.
@@ -180,16 +264,28 @@ A: No. Rules apply to Agent (chat). Tab completion is separate.
 A: `AGENTS.md` is plain markdown and works with many agents. `.mdc` rules give fine-grained control (globs, intelligent apply, manual @). Use both: shared conventions in `AGENTS.md`, Cursor-specific scoping in `.mdc`.
 
 **Q: How do I stop the Agent from making the same mistake?**  
-A: Add a focused rule describing the correct pattern. Keep it short and concrete.
+A: Add a focused rule describing the correct pattern. Keep it short and concrete. Add rules only when you notice the same mistake repeating.
 
 **Q: Is the free plan usable for learning?**  
 A: Yes for basics. Paid plans unlock more models (including third-party), higher limits, and cloud agent features.
 
 **Q: Should I use this or Claude Code?**  
-A: Use both. Grok Build / Cursor for daily IDE work and visual review; Claude Code for deep agent loops and terminal-driven development. They complement each other well.
+A: Use both. Grok Build / Cursor for daily IDE work, tab completion, and visual review; Claude Code for deep agent loops and terminal-driven development. They complement each other well.
 
 **Q: How do I migrate old `.cursorrules`?**  
 A: Convert the content into one or more `.mdc` files with appropriate frontmatter, or move key points into `AGENTS.md`.
+
+**Q: How is the Agent different from ChatGPT / Copilot / tab completion?**  
+A: Tab completion and chat suggest snippets. The Agent lives inside your project: it reads the codebase, plans across files, edits, can run tools, and iterates. You review and approve changes.
+
+**Q: What are Skills?**  
+A: Skills are longer, on-demand workflows (often in `.cursor/skills/` with a `SKILL.md`). Rules are short always-or-conditionally included guidelines; skills are pulled in when relevant or explicitly invoked.
+
+**Q: How do I avoid conflicts when using Grok Build and Claude Code together?**  
+A: Save files before delegating, use git worktrees for parallel work, and keep shared rules in `AGENTS.md`. Don’t let both edit the same files simultaneously.
+
+**Q: How do I keep MCP tokens and secrets safe?**  
+A: Prefer fine-grained short-lived tokens, store them in environment variables or secret managers, never commit them, use readonly endpoints when possible, and review what the Agent can call.
 
 ---
 
@@ -197,17 +293,34 @@ A: Convert the content into one or more `.mdc` files with appropriate frontmatte
 
 Use Grok Build the same way as the Claude Code ideas in `CLAUDE_CODE.md`:
 
-1. Content Tracker or similar full-stack projects — scaffold endpoints, frontend wiring, tests, and Docker with Agent + Plan Mode, then review.
-2. RAG or ranking APIs — let the Agent implement retrieval pipelines while you focus on evaluation and architecture decisions.
-3. Spec-driven features — write a short spec, have the Agent implement it, and practice reviewing agent-generated code (great interview story).
-4. Rule-driven consistency — create project rules for your stack and watch how they improve consistency across sessions.
+1. **Content Tracker (or similar full-stack)**  
+   Scaffold endpoints, frontend wiring, tests, and Docker with Agent + Plan Mode, then review. Excellent end-to-end practice.
 
-### Suggested Workflow
-- Write a short problem statement.
-- Add `AGENTS.md` or basic rules with stack and testing conventions.
-- Use Plan Mode for the first feature.
-- Review diffs, run tests, refine rules based on mistakes.
-- Document trade-offs in the README.
+2. **RAG Knowledge Assistant over Support Docs**  
+   Let the Agent implement retrieval pipelines while you focus on evaluation, failure analysis, and architecture decisions. Strong AI Engineer signal.
+
+3. **Ticket Prioritization / Routing API**  
+   Scaffold the FastAPI service, tests, Dockerfile, and input validation. You refine the model logic and monitoring.
+
+4. **Spec-Driven Feature Addition**  
+   Write a short spec for a new endpoint or ranking stage, then implement it with the Agent while you review and verify. Practice the exact workflow used in real jobs.
+
+5. **Rule-Driven Consistency Demo**  
+   Create project rules for your stack and show how they improve consistency across sessions. Good talking point for process maturity.
+
+6. **GitHub MCP Integration**  
+   Connect the Agent to GitHub so it can read issues, create PRs, and update status. Demonstrates agentic tooling maturity.
+
+7. **Interview-Ready System Design Artifact**  
+   Use the Agent to generate and iterate on architecture diagrams, sequence diagrams, and trade-off documents, then refine them yourself.
+
+### Suggested Workflow for Any Project
+- Write a short problem statement and success criteria.
+- Create `AGENTS.md` (and optional `.mdc` rules) with stack, style, and testing rules (use the templates above).
+- Break work into small tasks or a short plan.
+- Use Plan Mode, let the Agent implement, then you review diffs, run tests, and commit.
+- Document trade-offs and limitations in the README (excellent interview material).
+- Keep a short log of corrections you made — these become strong behavioral and technical stories.
 
 ---
 
@@ -217,5 +330,6 @@ Use Grok Build the same way as the Claude Code ideas in `CLAUDE_CODE.md`:
 3. Implement one small feature with Plan Mode and full review.
 4. Add one more focused rule after you notice a repeated pattern.
 5. Apply the same process to a project from `MUST_DO_PROJECTS.md`.
+6. Keep a short log of what worked well and what you had to correct — this becomes strong interview stories.
 
 Treat the Agent as a capable junior that needs clear rules, a good plan, and careful review. The quality of the output is largely determined by the context and constraints you provide.
