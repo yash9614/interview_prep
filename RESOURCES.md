@@ -14,6 +14,13 @@ High-signal resources for DS, ML Engineer, and AI Engineer preparation. Prioriti
 - *Machine Learning System Design Interview* — Ali Aminian & Alex Xu
 - Stanford CS329S lecture notes (Chip Huyen)
 - system-design-primer: https://github.com/donnemartin/system-design-primer
+- [ALGOMASTER_SYSTEM_DESIGN_STARTER.md](ALGOMASTER_SYSTEM_DESIGN_STARTER.md) — concise beginner path extracted from AlgoMaster
+
+## System Design (Classic + AlgoMaster)
+- [ashishps1/awesome-system-design-resources](https://github.com/ashishps1/awesome-system-design-resources) — free curated list
+- [AlgoMaster.io](https://algomaster.io/) — structured courses (DSA + System Design)
+- 30 concepts starter: https://blog.algomaster.io/p/30-system-design-concepts
+- How to answer a system design problem: https://blog.algomaster.io/p/how-to-answer-a-system-design-interview-problem
 
 ## AI / LLM Engineering
 - *AI Engineering* — Chip Huyen
@@ -30,6 +37,7 @@ High-signal resources for DS, ML Engineer, and AI Engineer preparation. Prioriti
 - LeetCode (focus on mediums for DS/ML roles)
 - Striver’s sheet / playlists
 - NeetCode
+- AlgoMaster DSA patterns (free parts)
 
 ## Behavioral
 - Amazon Leadership Principles (practice STAR stories from support experience)
