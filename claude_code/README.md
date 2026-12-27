@@ -103,6 +103,6 @@ Original source: https://docs.telusko.com/docs/claude-code/getting-started
 - [CLAUDE_CODE.md](../CLAUDE_CODE.md) — Practical overview, FAQ, must-dos, MCP, Cursor workflows, and deployment checklist
 - [MUST_DO_PROJECTS.md](../MUST_DO_PROJECTS.md) — Portfolio project ideas that pair well with Claude Code
 
----
+<!-- ---
 
-*Files are the original Telusko lesson notes. Use this index for topic-wise browsing.*
+*Files are the original Telusko lesson notes. Use this index for topic-wise browsing.* -->
