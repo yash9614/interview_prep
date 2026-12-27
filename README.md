@@ -19,6 +19,7 @@ This guide prioritizes practical, role-relevant preparation over pure software e
    - [AI Engineer](ROADMAPS/ai_engineer.md)
 8. Study system design:
    - [SYSTEM_DESIGN.md](SYSTEM_DESIGN.md) — ML/AI focus and framework
+   - [SYSTEM_DESIGN_20_CONCEPTS.md](SYSTEM_DESIGN_20_CONCEPTS.md) — 20 classic concepts (Snapcart visual guide)
    - [ML_SYSTEM_DESIGN_PATTERNS.md](ML_SYSTEM_DESIGN_PATTERNS.md) — recurring patterns (feature store, two-stage ranking, RAG, etc.)
    - [SYSTEM_DESIGN_FOUNDATIONS.md](SYSTEM_DESIGN_FOUNDATIONS.md) — classic concepts mapped to ML
 9. Use [RESOURCES.md](RESOURCES.md) for curated tools, books, and courses.
@@ -49,6 +50,7 @@ interview_prep/
 ├── DIAGRAMS.md
 ├── INTERVIEW_STRUCTURE.md
 ├── SYSTEM_DESIGN.md
+├── SYSTEM_DESIGN_20_CONCEPTS.md   ← 20 classic concepts (Snapcart guide)
 ├── ML_SYSTEM_DESIGN_PATTERNS.md
 ├── SYSTEM_DESIGN_FOUNDATIONS.md
 ├── RESOURCES.md
