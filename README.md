@@ -10,18 +10,19 @@ This guide prioritizes practical, role-relevant preparation over pure software e
 2. Build the projects in [MUST_DO_PROJECTS.md](MUST_DO_PROJECTS.md).
 3. Learn and apply [Claude Code](CLAUDE_CODE.md) — agentic coding tool for building projects faster and with better process.
    - Full lesson notes (topic-wise): [claude_code/README.md](claude_code/README.md)
-4. Tick off concepts in [CORE_CONCEPTS.md](CORE_CONCEPTS.md).
-5. Study diagrams in [DIAGRAMS.md](DIAGRAMS.md).
-6. Pick your target role and follow the matching roadmap:
+4. Learn and apply [Cursor / Grok Build](cursor.md) — AI code editor with strong Agent, Rules, Plan Mode, and visual review workflows.
+5. Tick off concepts in [CORE_CONCEPTS.md](CORE_CONCEPTS.md).
+6. Study diagrams in [DIAGRAMS.md](DIAGRAMS.md).
+7. Pick your target role and follow the matching roadmap:
    - [Data Scientist](ROADMAPS/data_scientist.md)
    - [Machine Learning Engineer](ROADMAPS/ml_engineer.md)
    - [AI Engineer](ROADMAPS/ai_engineer.md)
-7. Study system design:
+8. Study system design:
    - [SYSTEM_DESIGN.md](SYSTEM_DESIGN.md) — ML/AI focus and framework
    - [ML_SYSTEM_DESIGN_PATTERNS.md](ML_SYSTEM_DESIGN_PATTERNS.md) — recurring patterns (feature store, two-stage ranking, RAG, etc.)
    - [SYSTEM_DESIGN_FOUNDATIONS.md](SYSTEM_DESIGN_FOUNDATIONS.md) — classic concepts mapped to ML
-8. Use [RESOURCES.md](RESOURCES.md) for curated tools, books, and courses.
-9. Review [INTERVIEW_STRUCTURE.md](INTERVIEW_STRUCTURE.md) for a sample loop and Leadership Principles mapping.
+9. Use [RESOURCES.md](RESOURCES.md) for curated tools, books, and courses.
+10. Review [INTERVIEW_STRUCTURE.md](INTERVIEW_STRUCTURE.md) for a sample loop and Leadership Principles mapping.
 
 ## Your Background Advantage
 
@@ -43,6 +44,7 @@ interview_prep/
 ├── CLAUDE_CODE.md          ← Practical overview, FAQ, must-dos & project ideas
 ├── claude_code/            ← Full Telusko lesson notes + topic-wise index
 │   └── README.md
+├── cursor.md               ← Grok Build (Cursor) guide: Rules, Plan Mode, workflows
 ├── CORE_CONCEPTS.md
 ├── DIAGRAMS.md
 ├── INTERVIEW_STRUCTURE.md
