@@ -1,14 +1,49 @@
 # Cursor / Grok Build for Interview Prep & Building Projects
 
-**Grok Build** (formerly Cursor) is an AI-powered code editor and agentic coding environment. It combines a VS Code-based IDE with strong tab completion, inline edits, and a powerful Agent that can plan, edit across files, run tools, and iterate. As of November 30, 2026, Cursor was rebranded to Grok Build; the core desktop experience (editor + Agents Window) remains familiar while new terminal (TUI) and multi-agent features were added.
+**Grok Build** (formerly Cursor) is an AI-powered code editor and agentic coding environment. It combines a VS Code-based desktop app (Agents Window + editor) with a terminal UI (TUI) and CLI. The Agent can plan, edit across files, run tools, and iterate while you stay in control via review and permissions.
 
-This guide is tailored for interview preparation and practical project building (especially AI/ML/data roles). It focuses on using the Agent effectively with Rules, Plan Mode, and review workflows.
+As of November 30, 2026, Cursor was rebranded to Grok Build. The desktop experience remains familiar; the terminal product (`grok`) now runs the same agent harness with added multi-agent, cloud, and scripting capabilities.
+
+This guide is tailored for interview preparation and practical project building (especially AI/ML/data roles). It focuses on using the Agent effectively with Rules, Plan Mode, the CLI, and review workflows.
 
 **Primary resources**
 - Official docs (Agents Window): https://docs.grok.com/build
+- Terminal UI / CLI: https://docs.grok.com/build/overview
 - Rules: https://docs.grok.com/build/agents-window/rules
+- CLI reference: https://docs.grok.com/build/cli/reference
 - Downloads: https://cursor.com/downloads
-- Grok API overview: https://docs.grok.com/overview
+
+---
+
+## Surfaces: Desktop, CLI/TUI, and Voice
+
+| Surface | How to access | Best for |
+|---------|---------------|----------|
+| **Desktop (Agents Window)** | Cursor/Grok Build app, `Cmd/Ctrl+Shift+P` → Open Agents Window, or side chat (`Cmd/Ctrl+I`) | Visual review, diffs, tab completion, multi-agent management |
+| **CLI / TUI** | Run `grok` in the terminal (install via official script or `npm i -g @xai-official/grok`) | Terminal-first work, SSH, scripting, headless/CI, remote control |
+| **Voice** | Microphone icon (dictation) or waveform button (voice chat) in chat input; also `/voice` in TUI | Hands-free prompting, faster input while coding |
+| **Cloud agents** | Start from desktop or prefix prompt with `&` in CLI; `/project` for parallel teams | Long-running work while laptop is closed, parallel tasks |
+
+### Key CLI commands
+| Command | Purpose |
+|---------|---------|
+| `grok` | Launch interactive TUI |
+| `grok -p "prompt"` | Headless single prompt (scripts / CI) |
+| `grok -c` / `grok -r <id>` | Continue or resume a session |
+| `grok inspect` | Show discovered rules, skills, MCP, hooks |
+| `grok models` | List available models |
+| `grok mcp list` / `add` | Manage MCP servers |
+| `grok sessions list` | List past sessions |
+| `grok login` | Authenticate (supports `--device-auth` for headless) |
+
+In the TUI, `Shift+Tab` cycles modes: **Agent** → **Plan** → **Ask** → **Auto** / **Always-approve** (when available).
+
+Useful slash commands: `/plan`, `/goal <objective>`, `/new`, `/resume`, `/model`, `/context`, `/voice`, `/btw <question>`.
+
+### Voice features
+- **Dictation**: Click the mic or use `Cmd/Ctrl+Shift+Space` (desktop) / `Ctrl+Space` or `/voice` (TUI). Speech becomes text; review before sending. Does not talk back.
+- **Voice chat**: Waveform button starts a two-way spoken conversation with the agent (powered by Grok Voice). Available in desktop, web, and mobile.
+- Best for quick prompts, explaining architecture out loud, or working hands-free. Always review transcriptions for technical accuracy (file names, function names, etc.).
 
 ---
 
@@ -20,34 +55,37 @@ This guide is tailored for interview preparation and practical project building 
 - A Grok Build / Cursor plan (free tier exists; paid plans unlock more models and cloud agents).
 
 ### Recommended Learning Path
-1. **Foundations** — Install, open a project, understand Agents Window vs editor, tab completion, and basic Agent chat.
+1. **Foundations** — Install desktop app, open a project, understand Agents Window vs editor, tab completion, and basic Agent chat.
 2. **Rules & Context** — Project rules (`.mdc`), `AGENTS.md`, user rules, and how context is injected.
 3. **Agent Workflows** — Plan Mode, multi-file edits, review diffs, and verifying changes yourself.
-4. **Advanced** — Skills, MCP, subagents, worktrees, cloud agents, and combining with other tools (e.g. Claude Code).
+4. **CLI & Advanced** — Install `grok` TUI, try headless mode, skills, MCP, subagents, worktrees, cloud agents.
 5. **Practical Builds** — Use it on the projects in `MUST_DO_PROJECTS.md` or your own portfolio pieces.
 
 ### Key Concepts to Master Early
-| Concept              | Why it matters                                      |
-|----------------------|-----------------------------------------------------|
-| Agents Window        | Main interface for multi-agent tasks and review     |
-| Plan Mode            | Agent researches and writes an editable plan first  |
-| Rules (`.mdc`)       | Persistent instructions injected into Agent context |
-| `AGENTS.md`          | Simple plain-markdown project instructions          |
-| Apply modes          | Always / Intelligent / File globs / Manual (@)      |
-| Tab completion       | Fast multi-line predictions (rules do not affect it)|
-| Diff review          | Always inspect and verify changes before accepting  |
-| Cold start           | Rules / `AGENTS.md` give consistent context each session |
-| Skills               | On-demand workflows invoked with `/` or `@`         |
-| MCP                  | Connect Agent to external tools (GitHub, etc.)      |
+| Concept | Why it matters |
+|---------|----------------|
+| Agents Window | Main interface for multi-agent tasks and visual review |
+| Plan Mode | Agent researches and writes an editable plan first |
+| Rules (`.mdc`) | Persistent instructions injected into Agent context |
+| `AGENTS.md` | Simple plain-markdown project instructions (works across tools) |
+| Apply modes | Always / Intelligent / File globs / Manual (@) |
+| Tab completion | Fast multi-line predictions (rules do not affect it) |
+| Diff review | Always inspect and verify changes before accepting |
+| Cold start | Rules / `AGENTS.md` give consistent context each session |
+| Skills | On-demand workflows invoked with `/` or `@` |
+| MCP | Connect Agent to external tools (GitHub, etc.) |
+| Modes (Agent / Plan / Ask) | Control how much the agent can change vs just answer |
+| CLI / TUI | Terminal-native agent with same harness as desktop |
 
 ### Practical Getting-Started Steps
-1. Download and install from https://cursor.com/downloads (or the current Grok Build app).
-2. Open a practice project folder.
-3. Open the Agents Window (`Cmd/Ctrl+Shift+P` → Open Agents Window) or use the side chat.
-4. Create a basic `AGENTS.md` or a project rule (see templates below).
-5. Start small: ask the Agent to add a simple endpoint or function and review the diff.
-6. Use Plan Mode (Shift+Tab or the Plan option) for anything larger than a small edit.
-7. Always run the code and tests yourself before accepting changes.
+1. Download and install the desktop app from https://cursor.com/downloads.
+2. (Optional) Install the CLI: `curl -fsSL https://x.ai/cli/install.sh | bash` or `npm i -g @xai-official/grok`, then run `grok` and log in.
+3. Open a practice project folder.
+4. Open the Agents Window (`Cmd/Ctrl+Shift+P` → Open Agents Window) or side chat (`Cmd/Ctrl+I`).
+5. Create a basic `AGENTS.md` or a project rule (see templates below).
+6. Start small: ask the Agent to add a simple endpoint or function and review the diff.
+7. Use Plan Mode (`Shift+Tab` or `/plan`) for anything larger than a small edit.
+8. Always run the code and tests yourself before accepting changes.
 
 ### Starter Templates
 
@@ -123,10 +161,28 @@ alwaysApply: false
 - **Verify yourself** — Run the app, tests, and linter after changes. “Done” by the Agent ≠ “verified” by you. Only commit verified work.
 - **Manage context** — Long chats degrade quality. Start fresh sessions or use compaction when available.
 - **Commit rules** — Put `.cursor/rules/` and `AGENTS.md` in git so the team (and future you) benefits.
-- **Combine tools** — Use Cursor for fast navigation, tab completion, and visual review; use Claude Code (or the TUI) for longer autonomous agent loops when helpful.
+- **Combine tools** — Use desktop for fast navigation, tab completion, and visual review; use the CLI/TUI for longer autonomous loops, SSH, or scripting.
 - **Check official docs regularly** — Features, apply modes, and the Agents Window continue to evolve.
 - **Version control everything** — Commit rules, skills, and MCP config. Keep personal notes out of the shared files.
 - **Verify security-sensitive work yourself** — Especially auth, database migrations, and deployment configs.
+- **Choose the right surface** — Desktop for visual diffs and tab completion; CLI for terminal workflows, headless, or remote; voice for speed when typing is slower.
+
+---
+
+## Common Use Cases
+
+| Use case | Recommended approach |
+|----------|----------------------|
+| Small bug fix or one-file change | Tab completion or short Agent chat + quick review |
+| New feature across multiple files | Plan Mode → refine plan → implement → review diffs → run tests |
+| Explain or understand existing code | Ask mode (or short chat) so nothing is edited |
+| Scaffold a new endpoint / component | Agent with a clear prompt + existing rules; review generated code |
+| Write or update tests | Agent + explicit “write tests first” or TDD-style skill/rule |
+| Long-running or parallel work | Cloud agent (`&` prefix in CLI or cloud option) or `/project` |
+| Scripted / CI task | `grok -p "..." --always-approve` (use carefully) |
+| Hands-free or faster input | Voice dictation or voice chat |
+| Consistent style across sessions | Strong `AGENTS.md` + focused `.mdc` rules |
+| External system actions (issues, PRs) | MCP server (GitHub, etc.) + fine-grained token |
 
 ---
 
@@ -135,12 +191,12 @@ alwaysApply: false
 Rules give the Agent persistent instructions without repeating them in every chat. They are injected at the start of the model context.
 
 ### Types of Rules
-| Type            | Location                          | Scope                  | Notes                                      |
-|-----------------|-----------------------------------|------------------------|--------------------------------------------|
-| Project Rules   | `.cursor/rules/*.mdc`             | This repo (git)        | Version-controlled; four apply modes       |
-| User Rules      | Customize → Rules                 | All your projects      | Personal preferences                       |
-| Team Rules      | Grok Dashboard (Team/Enterprise)  | Organization           | Can be enforced                            |
-| `AGENTS.md`     | Project root or subfolders        | This repo              | Plain markdown, no frontmatter; simple     |
+| Type | Location | Scope | Notes |
+|------|----------|-------|-------|
+| Project Rules | `.cursor/rules/*.mdc` | This repo (git) | Version-controlled; four apply modes |
+| User Rules | Customize → Rules | All your projects | Personal preferences |
+| Team Rules | Grok Dashboard (Team/Enterprise) | Organization | Can be enforced |
+| `AGENTS.md` | Project root or subfolders | This repo | Plain markdown, no frontmatter; simple |
 
 ### Apply Modes (for `.mdc` Project Rules)
 - **Always Apply** (`alwaysApply: true`) — Every session. Keep these short.
@@ -169,15 +225,15 @@ Legacy single `.cursorrules` file is deprecated; migrate to `.mdc` or `AGENTS.md
 ### What MCP provides
 | Capability | Meaning | Example (GitHub) |
 |------------|---------|------------------|
-| Tools      | Actions the AI can call | Create issue, open PR, list branches |
-| Resources  | Data the AI can read    | File contents, issue details |
-| Prompts    | Ready-made templates    | “Review this PR” |
+| Tools | Actions the AI can call | Create issue, open PR, list branches |
+| Resources | Data the AI can read | File contents, issue details |
+| Prompts | Ready-made templates | “Review this PR” |
 
 ### Adding MCP servers
 1. Prefer fine-grained Personal Access Tokens with minimal scopes and short expiry.
 2. Store tokens in environment variables or the UI; never commit them.
-3. Add servers via the Customize / MCP UI or by writing config under `.cursor/mcp.json` (or the equivalent location for your version).
-4. Restart the Agent session and verify the server appears and tools are available.
+3. Add servers via the Customize / MCP UI, `grok mcp add`, or by writing config under `.cursor/mcp.json` (or the equivalent location).
+4. Restart the Agent session and verify the server appears and tools are available (`grok inspect` or UI).
 5. Use readonly endpoints when you only need read access.
 
 **Security tips**
@@ -192,7 +248,7 @@ Both Grok Build and Claude Code support MCP, so the same servers can often be re
 ## Workflows
 
 ### Recommended Daily Workflow
-1. Open project in Grok Build / Cursor.
+1. Open project in Grok Build / Cursor (desktop) or run `grok` (CLI).
 2. For small changes: use tab completion or short Agent chat + review.
 3. For features: switch to Plan Mode, refine the plan, then let Agent implement and review diffs.
 4. Run tests and the app yourself.
@@ -208,6 +264,7 @@ Both Grok Build and Claude Code support MCP, so the same servers can often be re
 ### Cloud Agents & Multi-Agent
 - Cloud agents can continue work while your laptop is closed and open PRs.
 - The rewritten Agents Window supports managing many agents in parallel.
+- In the CLI, prefix a prompt with `&` to run it in the cloud, or use `/project` for parallel teams.
 - Mention `@Build` (post-rebrand) in Slack/Teams/GitHub for team collaboration on agent sessions.
 
 ---
@@ -255,7 +312,10 @@ Based on the same logic as the Content Tracker pipeline (Docker + Google Cloud R
 ## FAQ
 
 **Q: What is the difference between Cursor and Grok Build?**  
-A: Cursor was rebranded to Grok Build on November 30, 2026. The desktop IDE experience is largely continuous; new Agents Window, TUI, and multi-agent features were introduced under the new name. Plans and models largely carried over.
+A: Cursor was rebranded to Grok Build on November 30, 2026. The desktop IDE experience is largely continuous; new Agents Window, TUI (`grok` CLI), voice features, and multi-agent capabilities were introduced or expanded under the new name. Plans and models largely carried over.
+
+**Q: What is the difference between the desktop app and the CLI/TUI?**  
+A: The desktop app (Agents Window) is best for visual diffs, tab completion, and managing multiple agents. The CLI (`grok`) is the same agent harness in the terminal — ideal for SSH, scripting (`grok -p`), headless/CI, and remote control. Both read similar rules and support MCP/skills.
 
 **Q: Do rules affect tab completion?**  
 A: No. Rules apply to Agent (chat). Tab completion is separate.
@@ -270,7 +330,7 @@ A: Add a focused rule describing the correct pattern. Keep it short and concrete
 A: Yes for basics. Paid plans unlock more models (including third-party), higher limits, and cloud agent features.
 
 **Q: Should I use this or Claude Code?**  
-A: Use both. Grok Build / Cursor for daily IDE work, tab completion, and visual review; Claude Code for deep agent loops and terminal-driven development. They complement each other well.
+A: Use both. Grok Build / Cursor for daily IDE work, tab completion, and visual review; Claude Code for deep agent loops and terminal-driven development. They complement each other well. Shared rules via `AGENTS.md` work across both.
 
 **Q: How do I migrate old `.cursorrules`?**  
 A: Convert the content into one or more `.mdc` files with appropriate frontmatter, or move key points into `AGENTS.md`.
@@ -279,13 +339,25 @@ A: Convert the content into one or more `.mdc` files with appropriate frontmatte
 A: Tab completion and chat suggest snippets. The Agent lives inside your project: it reads the codebase, plans across files, edits, can run tools, and iterates. You review and approve changes.
 
 **Q: What are Skills?**  
-A: Skills are longer, on-demand workflows (often in `.cursor/skills/` with a `SKILL.md`). Rules are short always-or-conditionally included guidelines; skills are pulled in when relevant or explicitly invoked.
+A: Skills are longer, on-demand workflows (often in `.cursor/skills/` or `.grok/skills/` with a `SKILL.md`). Rules are short always-or-conditionally included guidelines; skills are pulled in when relevant or explicitly invoked with `/`.
+
+**Q: How do I use voice?**  
+A: Use the microphone icon or keyboard shortcut for dictation (speech → text). Use the waveform button for two-way voice chat. In the TUI, `/voice` toggles dictation. Always review transcriptions, especially for file and function names.
+
+**Q: What modes are available?**  
+A: Agent (normal edit + tools), Plan (research and write plan first; limited edits until approved), Ask (read-only questions, no edits), and Auto / Always-approve (fewer prompts, use carefully). Cycle with `Shift+Tab` in the TUI or the mode selector in the desktop app.
+
+**Q: How do I run the agent headlessly or in CI?**  
+A: Use `grok -p "your prompt"`. Add `--always-approve` only when you fully trust the task. Use `--no-auto-update` in scripts. Sessions are still saved.
 
 **Q: How do I avoid conflicts when using Grok Build and Claude Code together?**  
 A: Save files before delegating, use git worktrees for parallel work, and keep shared rules in `AGENTS.md`. Don’t let both edit the same files simultaneously.
 
 **Q: How do I keep MCP tokens and secrets safe?**  
 A: Prefer fine-grained short-lived tokens, store them in environment variables or secret managers, never commit them, use readonly endpoints when possible, and review what the Agent can call.
+
+**Q: Can I use cloud agents while my laptop is closed?**  
+A: Yes. Start a cloud agent from the desktop or prefix a CLI prompt with `&`. Work continues on a remote VM and can open PRs. `/project` can spin up parallel teams.
 
 ---
 
@@ -314,6 +386,9 @@ Use Grok Build the same way as the Claude Code ideas in `CLAUDE_CODE.md`:
 7. **Interview-Ready System Design Artifact**  
    Use the Agent to generate and iterate on architecture diagrams, sequence diagrams, and trade-off documents, then refine them yourself.
 
+8. **CLI / Headless Automation**  
+   Script a small verification or scaffolding task with `grok -p` and show how it fits into a CI or local workflow.
+
 ### Suggested Workflow for Any Project
 - Write a short problem statement and success criteria.
 - Create `AGENTS.md` (and optional `.mdc` rules) with stack, style, and testing rules (use the templates above).
@@ -325,11 +400,12 @@ Use Grok Build the same way as the Claude Code ideas in `CLAUDE_CODE.md`:
 ---
 
 ## Next Steps
-1. Install Grok Build / Cursor and open a practice repo.
+1. Install Grok Build / Cursor (desktop) and optionally the CLI (`grok`).
 2. Create an `AGENTS.md` or a simple always-apply rule using the templates above.
 3. Implement one small feature with Plan Mode and full review.
-4. Add one more focused rule after you notice a repeated pattern.
-5. Apply the same process to a project from `MUST_DO_PROJECTS.md`.
-6. Keep a short log of what worked well and what you had to correct — this becomes strong interview stories.
+4. Try the CLI (`grok`) and voice dictation on a second small task.
+5. Add one more focused rule after you notice a repeated pattern.
+6. Apply the same process to a project from `MUST_DO_PROJECTS.md`.
+7. Keep a short log of what worked well and what you had to correct — this becomes strong interview stories.
 
 Treat the Agent as a capable junior that needs clear rules, a good plan, and careful review. The quality of the output is largely determined by the context and constraints you provide.
