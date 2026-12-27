@@ -1,87 +1,86 @@
 # Foundational System Design Concepts (for ML / AI Roles)
 
-Classic backend system design (scaling, load balancing, CAP theorem, etc.) is less central for pure Data Scientist roles, but **useful for ML Engineer and AI Engineer interviews** when discussing model serving, RAG pipelines, feature stores, and production reliability.
+Classic backend system design is less central for pure Data Scientist roles, but **useful for ML Engineer and AI Engineer interviews** when discussing model serving, RAG pipelines, feature stores, and production reliability.
 
-This page summarizes the 20 concepts highlighted in a popular visual guide (using a fictional shopping app) and notes where they appear in ML/AI systems. Source inspiration: [X post by @thisdudelikesAI](https://x.com/thisdudelikesAI/status/2136754243130609796) (images from a free 2027 textbook edition).
+This page maps the 20 concepts (Snapcart example) to ML/AI systems. See [SYSTEM_DESIGN_20_CONCEPTS.md](SYSTEM_DESIGN_20_CONCEPTS.md) for the plain explanations.
 
 ## Priority for Your Transition
 
 | Priority | Concepts | Why it matters for ML/AI |
 |----------|----------|--------------------------|
-| High | Caching, Message queues, Observability, Rate limiting, Idempotency | Directly used in model serving, feature retrieval, RAG, and monitoring |
+| High | Caching, Message queues, Observability, Rate limiting, Idempotency | Model serving, feature retrieval, RAG, monitoring |
 | Medium | Load balancing, Horizontal scaling, Replication, API gateways | Serving infrastructure and reliability |
 | Lower | CAP theorem, Sharding, Monolith vs microservices | Appear as trade-offs; rarely the main focus |
 
 ## The Concepts (with ML relevance)
 
 ### Scaling
-- **Vertical scaling**: Bigger machine. Limited; used for large model training or single-node inference experiments.
-- **Horizontal scaling**: More machines. Standard for model serving (multiple replicas behind a load balancer).
+- **Vertical**: Bigger machine. Limited; used for large model training or single-node experiments.
+- **Horizontal**: More machines. Standard for model serving (replicas behind a load balancer).
 
 ### Load Balancing
-Distributes traffic across model servers. Relevant when serving a model behind an API (e.g., FastAPI + multiple workers or Kubernetes replicas).
+Distributes traffic across model servers. Relevant when serving a model behind an API.
 
 ### Caching & CDNs
 - Cache frequent feature lookups or embedding lookups.
-- Cache popular RAG retrieval results or LLM responses (with care about freshness).
-- CDNs are less common for models but used for static assets or precomputed embeddings.
+- Cache popular RAG retrieval results or LLM responses (watch freshness).
+- CDNs for static assets or precomputed embeddings.
 
 ### Databases: SQL vs NoSQL
 - SQL: transactional feature stores, metadata, experiment tracking.
-- NoSQL / vector DBs: embeddings (Pinecone, Weaviate, pgvector), high-throughput feature stores, logs.
+- NoSQL / vector DBs: embeddings, high-throughput feature stores, logs.
 
 ### Replication & Sharding
 - Replication: high availability for feature stores and model registries.
 - Sharding: large embedding indexes or massive feature tables.
 
 ### CAP Theorem
-Trade-off between consistency, availability, and partition tolerance. Relevant when designing online feature stores or real-time recommendation systems (eventual consistency is often acceptable).
+Trade-off between consistency, availability, and partition tolerance. Online feature stores and real-time recommendations often accept eventual consistency.
 
 ### Message Queues & Pub-Sub
 - Async training jobs, data pipeline stages, feature computation.
 - Decouple model inference from logging/monitoring.
-- Common tools: Kafka, RabbitMQ, SQS, Redis streams.
+- Tools: Kafka, RabbitMQ, SQS, Redis streams.
 
 ### API Gateways & Rate Limiting
-Protect model endpoints from overload. Important for cost control when serving LLMs or expensive models.
+Protect model endpoints from overload. Important for cost control with LLMs or expensive models.
 
 ### Monolith vs Microservices
-Most early ML systems start as a monolith (training + serving in one service). Microservices become relevant when separating feature pipelines, training, and serving at scale.
+Most early ML systems start as a monolith. Split when feature pipelines, training, and serving need independent scaling.
 
 ### Idempotency
-Critical for retrying failed inference requests, payment-like side effects in agents, or reprocessing data pipeline jobs without duplication.
+Critical for retrying failed inference requests or reprocessing data pipeline jobs without duplication.
 
 ### Circuit Breakers
-Prevent cascading failures when a downstream model, vector DB, or external API is slow or down. Useful in RAG and agent systems that call multiple services.
+Prevent cascading failures when a downstream model, vector DB, or external API is slow. Useful in RAG and agent systems.
 
 ### Observability
-Logging, metrics, tracing. Essential for model monitoring (latency, error rates, drift signals, prediction distributions).
+Logging, metrics, tracing. Essential for model monitoring (latency, error rates, drift signals).
 
 ### Back-of-the-Envelope Estimates
-Rough capacity planning: QPS, model latency, memory for embeddings, storage for logs, cost of LLM calls. Interviewers often ask for order-of-magnitude numbers.
+Rough capacity planning: QPS, model latency, memory for embeddings, storage for logs, cost of LLM calls.
 
-## How These Appear in Common ML System Design Questions
+## How These Appear in Common Questions
 
-| Question type | Relevant foundational concepts |
-|---------------|--------------------------------|
-| Recommendation / ranking system | Caching (user/item features), queues (offline training), observability (click metrics), horizontal scaling of rankers |
-| RAG pipeline | Caching (embeddings/retrieval), rate limiting (LLM calls), circuit breakers (external APIs), observability |
-| Feature store | SQL/NoSQL choice, replication, consistency, queues for feature computation |
+| Question type | Relevant concepts |
+|---------------|-------------------|
+| Recommendation / ranking | Caching, queues, observability, horizontal scaling |
+| RAG pipeline | Caching, rate limiting, circuit breakers, observability |
+| Feature store | SQL/NoSQL, replication, consistency, queues |
 | Model serving | Load balancing, horizontal scaling, caching, rate limiting, observability |
 | Agent system | Idempotency, circuit breakers, message queues, observability |
 
 ## Suggested Study Approach
 
-1. Read the visual pages from the X post for intuition (10 images).
-2. Map each concept to one of your portfolio projects (e.g., "where would I cache in this RAG app?").
-3. Practice one classic design (URL shortener or news feed) only if targeting hybrid ML + backend roles.
-4. Focus most effort on Chip Huyen's *Designing Machine Learning Systems* and ML-specific designs.
+1. Read the plain explanations in [SYSTEM_DESIGN_20_CONCEPTS.md](SYSTEM_DESIGN_20_CONCEPTS.md).
+2. Map each high-priority concept to one of your projects (e.g., “where would I cache in this RAG app?”).
+3. Focus most effort on Chip Huyen’s *Designing Machine Learning Systems* and ML-specific designs.
 
 ## Resources
 
-- Original visual guide: [X post](https://x.com/thisdudelikesAI/status/2136754243130609796)
+- [SYSTEM_DESIGN_20_CONCEPTS.md](SYSTEM_DESIGN_20_CONCEPTS.md)
+- [ALGOMASTER_SYSTEM_DESIGN_STARTER.md](ALGOMASTER_SYSTEM_DESIGN_STARTER.md)
 - Classic primer: [system-design-primer](https://github.com/donnemartin/system-design-primer)
 - ML-focused: [Chip Huyen's ML systems design](https://github.com/chiphuyen/machine-learning-systems-design)
-- This repo: [SYSTEM_DESIGN.md](SYSTEM_DESIGN.md) (ML/AI systems framework)
 
-Last updated: 2026-12-26
+Last updated: December 2026

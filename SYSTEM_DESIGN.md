@@ -2,15 +2,17 @@
 
 For transitions from customer support into DS, ML Engineer, or AI Engineer roles, system design interviews focus on **machine learning systems** and **AI application systems** rather than pure backend distributed systems.
 
-Classic topics (load balancing, caching, databases) still appear as supporting concepts, but the core is data pipelines, feature stores, model training/serving, evaluation, monitoring, and modern LLM patterns (RAG, agents, evaluation).
+Classic topics (load balancing, caching, databases) still appear as supporting concepts. The core is data pipelines, feature stores, model training/serving, evaluation, monitoring, and modern LLM patterns (RAG, agents, evaluation).
 
-**Classic 20 concepts** (scaling, caching, queues, CAP, observability, estimates) with the Snapcart example are in [SYSTEM_DESIGN_20_CONCEPTS.md](SYSTEM_DESIGN_20_CONCEPTS.md).
+**Start here if new:** [ALGOMASTER_SYSTEM_DESIGN_STARTER.md](ALGOMASTER_SYSTEM_DESIGN_STARTER.md)
 
-**Foundational concepts** mapped to ML relevance are in [SYSTEM_DESIGN_FOUNDATIONS.md](SYSTEM_DESIGN_FOUNDATIONS.md).
+**Classic 20 concepts** (with Snapcart example): [SYSTEM_DESIGN_20_CONCEPTS.md](SYSTEM_DESIGN_20_CONCEPTS.md)
 
-**Recurring patterns** (feature store, two-stage retrieval + ranking, multi-objective scoring, RAG, drift monitoring, etc.) are covered in [ML_SYSTEM_DESIGN_PATTERNS.md](ML_SYSTEM_DESIGN_PATTERNS.md).
+**Foundational concepts mapped to ML relevance:** [SYSTEM_DESIGN_FOUNDATIONS.md](SYSTEM_DESIGN_FOUNDATIONS.md)
 
-## Recommended Framework (Adapt to the Problem)
+**Recurring patterns:** [ML_SYSTEM_DESIGN_PATTERNS.md](ML_SYSTEM_DESIGN_PATTERNS.md)
+
+## Recommended Framework
 
 1. **Clarify requirements** — functional, non-functional (latency, scale, cost, freshness), success metrics.
 2. **High-level architecture** — data sources → processing → model / retrieval → serving → feedback loop.
@@ -40,13 +42,10 @@ Classic topics (load balancing, caching, databases) still appear as supporting c
 - *AI Engineering* — Chip Huyen (for LLM/application focus)
 
 ### Free / Open
-- Chip Huyen’s ML Systems Design booklet and exercises: [github.com/chiphuyen/machine-learning-systems-design](https://github.com/chiphuyen/machine-learning-systems-design)
-- Stanford CS329S (Machine Learning Systems Design) notes
-- [system-design-primer](https://github.com/donnemartin/system-design-primer) for foundational concepts
-- [SYSTEM_DESIGN_20_CONCEPTS.md](SYSTEM_DESIGN_20_CONCEPTS.md) — clean 20-concept checklist with Snapcart example
-- [SYSTEM_DESIGN_FOUNDATIONS.md](SYSTEM_DESIGN_FOUNDATIONS.md) — classic 20 concepts with ML relevance
-- [ML_SYSTEM_DESIGN_PATTERNS.md](ML_SYSTEM_DESIGN_PATTERNS.md) — recurring interview patterns
-- Educative / Grokking the ML System Design Interview (structured practice)
+- Chip Huyen’s ML Systems Design: [github.com/chiphuyen/machine-learning-systems-design](https://github.com/chiphuyen/machine-learning-systems-design)
+- [system-design-primer](https://github.com/donnemartin/system-design-primer)
+- [ashishps1/awesome-system-design-resources](https://github.com/ashishps1/awesome-system-design-resources)
+- AlgoMaster fundamentals: [algomaster.io](https://algomaster.io/)
 
 ### Practice Approach
 - Study 1–2 complete designs per week.
