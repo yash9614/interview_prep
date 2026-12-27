@@ -18,6 +18,7 @@ This guide prioritizes practical, role-relevant preparation over pure software e
    - [Machine Learning Engineer](ROADMAPS/ml_engineer.md)
    - [AI Engineer](ROADMAPS/ai_engineer.md)
 8. Study system design:
+   - [ALGOMASTER_SYSTEM_DESIGN_STARTER.md](ALGOMASTER_SYSTEM_DESIGN_STARTER.md) — concise beginner path from AlgoMaster / Ashish Pratap Singh
    - [SYSTEM_DESIGN.md](SYSTEM_DESIGN.md) — ML/AI focus and framework
    - [SYSTEM_DESIGN_20_CONCEPTS.md](SYSTEM_DESIGN_20_CONCEPTS.md) — 20 classic concepts (Snapcart visual guide)
    - [ML_SYSTEM_DESIGN_PATTERNS.md](ML_SYSTEM_DESIGN_PATTERNS.md) — recurring patterns (feature store, two-stage ranking, RAG, etc.)
@@ -49,6 +50,7 @@ interview_prep/
 ├── CORE_CONCEPTS.md
 ├── DIAGRAMS.md
 ├── INTERVIEW_STRUCTURE.md
+├── ALGOMASTER_SYSTEM_DESIGN_STARTER.md   ← concise beginner path
 ├── SYSTEM_DESIGN.md
 ├── SYSTEM_DESIGN_20_CONCEPTS.md   ← 20 classic concepts (Snapcart guide)
 ├── ML_SYSTEM_DESIGN_PATTERNS.md
