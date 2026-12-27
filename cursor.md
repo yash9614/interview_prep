@@ -179,7 +179,9 @@ alwaysApply: false
 | Scaffold a new endpoint / component | Agent with a clear prompt + existing rules; review generated code |
 | Write or update tests | Agent + explicit “write tests first” or TDD-style skill/rule |
 | Long-running or parallel work | Cloud agent (`&` prefix in CLI or cloud option) or `/project` |
-| Scripted / CI task | `grok -p "..." --always-approve` (use carefully) |
+| Scripted / CI task | `grok -p "..."` (or equivalent CLI); use carefully with `--always-approve` |
+| Generate or update CI/CD config | Agent + `@package.json` / `@Dockerfile` + rules scoped to `.github/workflows/**` |
+| Fix failing CI on a PR | Cloud agent or desktop Agent with CI logs + GitHub MCP; open a fix PR |
 | Hands-free or faster input | Voice dictation or voice chat |
 | Consistent style across sessions | Strong `AGENTS.md` + focused `.mdc` rules |
 | External system actions (issues, PRs) | MCP server (GitHub, etc.) + fine-grained token |
@@ -269,6 +271,54 @@ Both Grok Build and Claude Code support MCP, so the same servers can often be re
 
 ---
 
+## CI/CD Pipelines & GitHub Actions
+
+Grok Build / Cursor is effective for both **authoring** CI/CD configuration and **running agents inside** pipelines.
+
+### Authoring workflows (local / desktop)
+1. Open the project and create or open `.github/workflows/`.
+2. Add a focused rule (optional but recommended):
+   ```markdown
+   ---
+   description: GitHub Actions conventions for this repo
+   globs: .github/workflows/**
+   alwaysApply: false
+   ---
+   - Use ubuntu-latest unless specified otherwise
+   - Cache dependencies
+   - Run lint → typecheck → test → build
+   - Never hardcode secrets; use ${{ secrets.NAME }}
+   - Cancel in-progress runs for the same branch
+   - Add brief comments for non-obvious steps
+   ```
+3. Prompt the Agent (with `@package.json`, `@Dockerfile`, or existing workflow files) to generate or update a workflow. Example: “Create a CI workflow that installs deps, runs lint/tests, builds, and deploys to Cloud Run only on main.”
+4. Review the YAML carefully (permissions, secrets, triggers, concurrency).
+5. Commit and let the real GitHub Actions run validate it.
+
+### Running the agent in CI (headless)
+- Install the CLI in the job (`curl -fsSL https://x.ai/cli/install.sh | bash` or equivalent).
+- Authenticate with an API key stored as a secret (`XAI_API_KEY` or `CURSOR_API_KEY`).
+- Run a focused prompt: `grok -p "Analyze the failing test and propose a minimal fix"` (add `--no-auto-update` in scripts).
+- Prefer narrow tasks (summarize failure, suggest a patch, update docs) over full autonomy.
+- Use `--always-approve` only for low-risk, well-scoped jobs.
+
+### Practical patterns
+| Pattern | How to do it with Grok Build |
+|---------|------------------------------|
+| Generate first workflow | Agent + project context files + rules |
+| Update workflow when deps change | `@.github/workflows/ci.yml` + “update for new package manager / Node version” |
+| Debug red CI | Paste logs or use GitHub MCP; Agent investigates and proposes a fix PR |
+| Docs / changelog automation | Headless `grok -p` in a workflow on merge to main |
+| Parallel cloud agents | `/project` or cloud agents for large refactors that later open PRs |
+
+### Security & accuracy notes
+- Treat generated YAML as a draft. Always review permissions (`permissions:` block), secret usage, and trigger conditions.
+- Prefer least-privilege tokens for any MCP or `gh` usage inside the agent.
+- Cloud agents can open PRs; they do not replace your normal CI checks—they help produce the code that CI then validates.
+- For interview projects, a clean, commented GitHub Actions workflow that the Agent helped write is a strong talking point (you still own the final review).
+
+---
+
 ## Deployment Checklist
 
 Based on the same logic as the Content Tracker pipeline (Docker + Google Cloud Run). The same steps apply when using the Agent to help with deployment.
@@ -348,7 +398,16 @@ A: Use the microphone icon or keyboard shortcut for dictation (speech → text).
 A: Agent (normal edit + tools), Plan (research and write plan first; limited edits until approved), Ask (read-only questions, no edits), and Auto / Always-approve (fewer prompts, use carefully). Cycle with `Shift+Tab` in the TUI or the mode selector in the desktop app.
 
 **Q: How do I run the agent headlessly or in CI?**  
-A: Use `grok -p "your prompt"`. Add `--always-approve` only when you fully trust the task. Use `--no-auto-update` in scripts. Sessions are still saved.
+A: Use `grok -p "your prompt"` (or the equivalent CLI binary). Add `--always-approve` only for fully trusted, narrow tasks. Pass `--no-auto-update` in scripts. Store the API key as a secret. Sessions are still saved.
+
+**Q: How do I use Grok Build / Cursor to write GitHub Actions workflows?**  
+A: Open the repo, optionally add a rule scoped to `.github/workflows/**`, then prompt the Agent while referencing `@package.json`, `@Dockerfile`, or existing YAML. Always review the generated file for secrets, permissions, and triggers before committing.
+
+**Q: Can the agent fix failing CI automatically?**  
+A: Yes. Give it the failure logs (or connect GitHub via MCP), ask it to investigate and open a fix PR. Cloud agents or desktop Agent both work. You still review the PR and let the real CI re-run.
+
+**Q: Should I put the agent inside GitHub Actions?**  
+A: Useful for narrow, low-risk jobs (summarize a failure, update docs, suggest a patch). Avoid giving it broad write access or `--always-approve` on production paths. Prefer the agent to produce a PR that normal CI validates.
 
 **Q: How do I avoid conflicts when using Grok Build and Claude Code together?**  
 A: Save files before delegating, use git worktrees for parallel work, and keep shared rules in `AGENTS.md`. Don’t let both edit the same files simultaneously.
@@ -388,6 +447,9 @@ Use Grok Build the same way as the Claude Code ideas in `CLAUDE_CODE.md`:
 
 8. **CLI / Headless Automation**  
    Script a small verification or scaffolding task with `grok -p` and show how it fits into a CI or local workflow.
+
+9. **CI/CD Workflow Authoring**  
+   Use the Agent to generate and refine a GitHub Actions workflow (lint, test, build, deploy). Review and explain the choices in an interview.
 
 ### Suggested Workflow for Any Project
 - Write a short problem statement and success criteria.
