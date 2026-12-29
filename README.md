@@ -23,8 +23,10 @@ This guide prioritizes practical, role-relevant preparation over pure software e
    - [SYSTEM_DESIGN_20_CONCEPTS.md](SYSTEM_DESIGN_20_CONCEPTS.md) — 20 classic concepts (Snapcart visual guide)
    - [ML_SYSTEM_DESIGN_PATTERNS.md](ML_SYSTEM_DESIGN_PATTERNS.md) — recurring patterns (feature store, two-stage ranking, RAG, etc.)
    - [SYSTEM_DESIGN_FOUNDATIONS.md](SYSTEM_DESIGN_FOUNDATIONS.md) — classic concepts mapped to ML
-9. Use [RESOURCES.md](RESOURCES.md) for curated tools, books, and courses.
-10. Review [INTERVIEW_STRUCTURE.md](INTERVIEW_STRUCTURE.md) for a sample loop and Leadership Principles mapping.
+9. Review interview experiences:
+   - [PERSISTENT_FDE_INTERVIEW.md](PERSISTENT_FDE_INTERVIEW.md) — Persistent Systems Forward Deployed Engineer questions + answer pointers
+10. Use [RESOURCES.md](RESOURCES.md) for curated tools, books, and courses.
+11. Review [INTERVIEW_STRUCTURE.md](INTERVIEW_STRUCTURE.md) for a sample loop and Leadership Principles mapping.
 
 ## Your Background Advantage
 
@@ -50,6 +52,7 @@ interview_prep/
 ├── CORE_CONCEPTS.md
 ├── DIAGRAMS.md
 ├── INTERVIEW_STRUCTURE.md
+├── PERSISTENT_FDE_INTERVIEW.md   ← Persistent Systems FDE experience
 ├── ALGOMASTER_SYSTEM_DESIGN_STARTER.md   ← concise beginner path
 ├── SYSTEM_DESIGN.md
 ├── SYSTEM_DESIGN_20_CONCEPTS.md   ← 20 classic concepts (Snapcart guide)
